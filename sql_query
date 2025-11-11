@@ -1,0 +1,10 @@
+SELECT e.emp_id, e.first_name, e.last_name, d.department_name,
+    (
+        RANK() OVER (
+            PARTITION BY e.department
+            ORDER BY e.DOB DESC
+        ) - 1
+    ) AS younger_employee_count
+FROM employee e
+JOIN department d ON e.department = d.department_id
+ORDER BY department_name, younger_employee_count;
